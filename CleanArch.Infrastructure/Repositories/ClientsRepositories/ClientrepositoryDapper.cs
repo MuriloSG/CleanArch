@@ -1,9 +1,9 @@
-﻿using CleanArch.Domain.Abstractions;
-using CleanArch.Domain.Entities;
+﻿using CleanArch.Domain.Entities;
 using System.Data;
 using Dapper;
+using CleanArch.Domain.Abstractions.Clients;
 
-namespace CleanArch.Infrastructure.Repositories
+namespace CleanArch.Infrastructure.Repositories.ClientsRepositories
 {
     public class ClientrepositoryDapper : IClientrepositoryDapper
     {

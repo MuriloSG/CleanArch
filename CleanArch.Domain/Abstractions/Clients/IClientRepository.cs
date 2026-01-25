@@ -1,7 +1,7 @@
 ﻿using CleanArch.Domain.Entities;
 
 
-namespace CleanArch.Domain.Abstractions
+namespace CleanArch.Domain.Abstractions.Clients
 {
     public interface IClientRepository
     {

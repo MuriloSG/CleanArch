@@ -1,9 +1,9 @@
-﻿using CleanArch.Domain.Abstractions;
+﻿using CleanArch.Domain.Abstractions.Clients;
 using CleanArch.Domain.Entities;
 using CleanArch.Infrastructure.Context;
 using Microsoft.EntityFrameworkCore;
 
-namespace CleanArch.Infrastructure.Repositories
+namespace CleanArch.Infrastructure.Repositories.ClientsRepositories
 {
     public class ClientRepository : IClientRepository
     {

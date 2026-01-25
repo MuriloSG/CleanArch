@@ -21,12 +21,22 @@ namespace CleanArch.Api.Filters
             }
             else if(context.Exception is ArgumentException || context.Exception is KeyNotFoundException)
             {
-                context.Result = new NotFoundObjectResult(new { error = "Resource not found" });
+                context.Result = new NotFoundObjectResult(new { error = context.Exception.Message });
                 context.ExceptionHandled = true;
             }
-            else if(context.Exception is InvalidOperationException || context.Exception is HttpRequestException)
+            else if(context.Exception is HttpRequestException)
             {
                 context.Result = new StatusCodeResult(StatusCodes.Status500InternalServerError);
+                context.ExceptionHandled = true;
+            }
+            else if (context.Exception is UnauthorizedAccessException)
+            {
+                context.Result = new UnauthorizedObjectResult(new { error = context.Exception.Message });
+                context.ExceptionHandled = true;
+            }
+            else if (context.Exception is InvalidOperationException)
+            {
+                context.Result = new BadRequestObjectResult(new { error = context.Exception.Message });
                 context.ExceptionHandled = true;
             }
         }

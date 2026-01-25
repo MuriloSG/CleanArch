@@ -1,9 +1,7 @@
-﻿
-using FluentValidation;
+﻿using FluentValidation;
 using MediatR;
-using Microsoft.IdentityModel.Tokens;
 
-namespace CleanArch.Application.Clients.Commands.Validations
+namespace CleanArch.Application.Behaviors
 {
     public class ValidationBehavior<TRequest, TResponse> : IPipelineBehavior<TRequest, TResponse> where TRequest : IRequest<TResponse>
     {

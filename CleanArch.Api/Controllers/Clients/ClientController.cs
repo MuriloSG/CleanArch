@@ -1,12 +1,9 @@
 ﻿using CleanArch.Application.Clients.Commands;
 using CleanArch.Application.Clients.Queries;
-using CleanArch.Domain.Abstractions;
-using CleanArch.Domain.Entities;
 using MediatR;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
-namespace CleanArch.Api.Controllers
+namespace CleanArch.Api.Controllers.Clients
 {
     [Route("api/v1/[controller]")]
     [ApiController]

@@ -17,4 +17,8 @@
     <PackageReference Include="Microsoft.Extensions.Logging" Version="10.0.2" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Users\Commands\Notifications\" />
+  </ItemGroup>
+
 </Project>

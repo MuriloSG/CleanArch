@@ -1,4 +1,4 @@
-﻿using CleanArch.Domain.Abstractions;
+﻿using CleanArch.Domain.Abstractions.Clients;
 using CleanArch.Domain.Entities;
 using MediatR;
 

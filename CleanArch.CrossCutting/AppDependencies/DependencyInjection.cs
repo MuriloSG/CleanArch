@@ -1,7 +1,13 @@
-﻿using CleanArch.Application.Clients.Commands.Validations;
+﻿using CleanArch.Application.Behaviors;
 using CleanArch.Domain.Abstractions;
+using CleanArch.Domain.Abstractions.Auth;
+using CleanArch.Domain.Abstractions.Clients;
+using CleanArch.Domain.Abstractions.Users;
 using CleanArch.Infrastructure.Context;
 using CleanArch.Infrastructure.Repositories;
+using CleanArch.Infrastructure.Repositories.Auth;
+using CleanArch.Infrastructure.Repositories.ClientsRepositories;
+using CleanArch.Infrastructure.Repositories.UsersRepositories;
 using FluentValidation;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -33,7 +39,15 @@ namespace CleanArch.CrossCutting.AppDependencies
 
             services.AddScoped<IClientRepository, ClientRepository>();
             services.AddScoped<IClientrepositoryDapper, ClientrepositoryDapper>();
+            services.AddScoped<IUserRepository, UserRepository>();
+            services.AddScoped<IUserRepositoryDapper, UserRepositoryDapper>();
             services.AddScoped<IUnitOfWork, UnitOfWork>();
+
+            // Adicionar Configuracoes do jwt
+            services.AddScoped<IJwtTokenGenerator, JwtTokenGenerator>();
+
+            // Adicionar servico de hash de senha
+            services.AddScoped<IPasswordHash, PasswordHash>();
 
             // Config mediatR para registrar os manipuladores de comandos e consultas e registrar behavior para validations
             var handlers = AppDomain.CurrentDomain.Load("CleanArch.Application");
